@@ -3,7 +3,7 @@ Game merge is a prompt for an AI agent to merge a primary (host game) and a seco
 
 Instructions:
 
-1. Paste the content of gamemerge.md into your prefered AI agent with accses to your computer.
+1. Paste the content of PROMPT.md into your prefered AI agent with accses to your computer.
 
 2. Answer your agents questions and walk through their steps.
 
