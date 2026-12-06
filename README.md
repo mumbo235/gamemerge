@@ -20,21 +20,16 @@ Game merge is a prompt for an AI agent to merge a primary (host) game and a seco
 
 I merged Teardown and Minecraft.
 
-**Crafting table and furnaces placed by the pool, with the Minecraft health, hunger and hotbar HUD**
-
-![Minecraft crafting table and furnaces in Teardown](screenshots/crafting-table-and-furnaces.jpg)
-
-**Minecraft creative inventory working inside Teardown**
-
-![Minecraft creative inventory in Teardown](screenshots/creative-inventory.jpg)
-
-**A Minecraft pig spawned in Teardown**
-
-![Minecraft pig in Teardown](screenshots/pig.jpg)
-
-**TNT placed and lit with flint and steel**
-
-![Minecraft TNT in Teardown](screenshots/tnt.jpg)
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/crafting-table-and-furnaces.jpg" width="400" alt="Minecraft crafting table and furnaces in Teardown"><br><sub>Crafting table and furnaces</sub></td>
+    <td align="center"><img src="screenshots/creative-inventory.jpg" width="400" alt="Minecraft creative inventory in Teardown"><br><sub>Creative inventory</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/pig.jpg" width="400" alt="Minecraft pig in Teardown"><br><sub>A Minecraft pig</sub></td>
+    <td align="center"><img src="screenshots/tnt.jpg" width="400" alt="Minecraft TNT in Teardown"><br><sub>TNT lit with flint and steel</sub></td>
+  </tr>
+</table>
 
 ## Copy the prompt
 
