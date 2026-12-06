@@ -3,7 +3,6 @@
 Game merge is a prompt for an AI agent to merge a primary (host) game and a secondary game into one playable mashup.
 
 [![Copy the prompt](https://img.shields.io/badge/Copy_the_Prompt-click_here-2ea44f?style=for-the-badge)](#copy-the-prompt)
-[![View PROMPT.md](https://img.shields.io/badge/View-PROMPT.md-555555?style=for-the-badge)](PROMPT.md)
 
 ## Instructions
 
@@ -17,12 +16,29 @@ Game merge is a prompt for an AI agent to merge a primary (host) game and a seco
 
 **Notes:** Don't interrupt the agent when it's testing or building. It will take some time and some trial and error. Instead of adding huge implementations at a time, do it step by step.
 
+## Example: Teardown x Minecraft
+
+I merged Teardown and Minecraft.
+
+**Crafting table and furnaces placed by the pool, with the Minecraft health, hunger and hotbar HUD**
+
+![Minecraft crafting table and furnaces in Teardown](screenshots/crafting-table-and-furnaces.jpg)
+
+**Minecraft creative inventory working inside Teardown**
+
+![Minecraft creative inventory in Teardown](screenshots/creative-inventory.jpg)
+
+**A Minecraft pig spawned in Teardown**
+
+![Minecraft pig in Teardown](screenshots/pig.jpg)
+
+**TNT placed and lit with flint and steel**
+
+![Minecraft TNT in Teardown](screenshots/tnt.jpg)
+
 ## Copy the prompt
 
-Click **"Show the prompt"** below, then press the **copy button** (the two-squares icon) in the top-right corner of the box. That copies the whole prompt in one click.
-
-<details>
-<summary><b>📋 Show the prompt</b></summary>
+Tap the copy icon in the top-right corner of the box.
 
 ````text
 # Real Game Mashup Engineer Prompt
@@ -586,27 +602,3 @@ If anything fails this check, go back and fix it first.
 
 **Begin now with Phase -1, then Phase 0, then ask the first setup questions.**
 ````
-
-</details>
-
-Prefer a plain page? Open the [raw prompt](https://raw.githubusercontent.com/mumbo235/gamemerge/main/PROMPT.md), select all, and copy.
-
-## Example: Teardown x Minecraft
-
-I merged Teardown and Minecraft.
-
-**Crafting table and furnaces placed by the pool, with the Minecraft health, hunger and hotbar HUD**
-
-![Minecraft crafting table and furnaces in Teardown](screenshots/crafting-table-and-furnaces.jpg)
-
-**Minecraft creative inventory working inside Teardown**
-
-![Minecraft creative inventory in Teardown](screenshots/creative-inventory.jpg)
-
-**A Minecraft pig spawned in Teardown**
-
-![Minecraft pig in Teardown](screenshots/pig.jpg)
-
-**TNT placed and lit with flint and steel**
-
-![Minecraft TNT in Teardown](screenshots/tnt.jpg)
