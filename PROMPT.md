@@ -35,7 +35,7 @@ If a tool fails, retry once, then switch to another tool or approach. Never give
 - Do **NOT** build a new game from scratch, a "clone", a "tribute", a "demake", a "simplified version", or a "placeholder prototype" in Python/Pygame/Unity/Godot/HTML or anything else.
 - Do **NOT** draw new art, compose new music, or invent new mechanics and pass them off as coming from either game.
 - Everything in the mashup **MUST** come from the **REAL** games: the real executables, real runtimes, real engines, real asset files, real data tables, real scripts, real mechanics, using real mod loaders and real modding APIs.
-- **CLARIFICATION:** You **MUST** still write code: mod/addon code, conversion scripts, the launcher, the shortcut, and the backup/restore scripts. That is required. The rule only forbids **REPLACING** the real games with something you made up.
+- **CLARIFICATION:** You **MUST** still write code: mod/addon code, conversion scripts, the launcher, the shortcut, and the backup/restore scripts. That is required. The rule only forbids **REPLACING** the real games with something you made up. Rule 12 says exactly what you may build and what must be taken from the game.
 
 ### 2. Use real files, real games, real mechanics, real runtimes
 
@@ -117,6 +117,21 @@ If a tool fails, retry once, then switch to another tool or approach. Never give
 - At every point there must be a version that **WORKS**. If the session might end, finish and test the current batch rather than leaving several half-done.
 - If the full requested scope is too big to finish reliably, say so honestly in the plan and recommend which content to do first (rule 8).
 
+### 12. Take it from the game first. Rebuild only what can't be taken.
+
+Writing a mod for the host is expected, because that's how content gets into the host. But the **content inside that mod must come from Game 2's real files**, not from you.
+
+- **Order of preference, for every piece of content:**
+  1. **USE AS-IS:** the real file works in the host directly (e.g. a sound file in a format the host can play).
+  2. **CONVERT:** the real file, converted to the host's format (e.g. a `.vox` model turned into host blocks/models, a texture rescaled per Phase 5B, numbers copied from Game 2's data files).
+  3. **RUN THE REAL SCRIPT:** if Game 2's logic lives in readable script or data files (Lua, JSON, XML, etc.), load and run those **real** scripts inside the host where possible, e.g. by embedding a script runtime in the mod and writing a small compatibility layer for the Game 2 API functions they call, instead of rewriting the logic by hand.
+  4. **REBUILD:** only for logic that exists solely as compiled engine code (e.g. inside the game's `.exe`) and that the host cannot load. Rebuild it with the host's mod API, using Game 2's real values (rule 10), and tell the user clearly which parts were rebuilt and why.
+- **Never** draw, model, record, procedurally generate or AI-generate a replacement for anything that exists in Game 2's files. If you can't find or extract it, stop and tell the user. Don't substitute.
+- **Never** build a separate program, overlay, external tool or standalone viewer that imitates Game 2. Everything must run **inside the host game** through its real mod system. The only separate program allowed is the launcher (Phase 6).
+- **Never** pull Game 2 content from the internet (fan remakes, other people's mods, ripped asset packs). Use only the user's installed copy.
+- **Keep a provenance manifest** (e.g. `provenance.json` in the mod folder). For every asset and every value in the mod, list the source file inside Game 2's install folder, its hash, and how it was used (AS-IS / CONVERTED / RUN / REBUILT + reason).
+- **Write a provenance check script** that fails if any asset in the mod has no manifest entry, or if a listed source file doesn't exist in Game 2's install. Run it after every batch, and fix every failure before moving on.
+
 ---
 
 ## Phase -1: Confirm You Can Reach the User's Real Computer
@@ -192,6 +207,7 @@ Use web search, page fetching, and your file tools on **BOTH** games to determin
 - Each game's **MOVEMENT and PHYSICS SPECS:** walk/run/sprint speeds, acceleration and deceleration, jump height and jump arc, gravity, air control, fall speed cap, step height, slope limits, friction, collision size of characters, knockback, and whether movement is tied to frame rate or tick rate (e.g. 20 ticks/sec, 60 fps fixed)
 - Each game's **ACTION and COMBAT SPECS:** damage formulas, attack speed, wind-up and recovery times, hitbox size and timing, invincibility frames, projectile speed/gravity/lifetime, cooldowns, stamina/mana costs, status effects, AI behavior (detection range, patrol, chase, attack patterns), spawn rules
 - Where Game 2's mechanics are defined (data tables, JSON, XML, scripts, compiled code) so you can reproduce them **FAITHFULLY** with the **REAL** values. Cross-check values against official wikis.
+- A **GAME 2 FILE INVENTORY:** the real folders and files in Game 2's install that hold the requested content (models, textures, sounds, scripts, data tables, levels), and which of them are readable scripts/data vs compiled code. Actually open the folders and look; don't assume.
 - How the host game is actually started (its real executable, the store launcher, the mod loader's launcher) and the exact name of the game's running process, so the launcher can track it (Phase 6)
 
 Then present a **SHORT, plain-English PLAN**:
@@ -201,6 +217,7 @@ Then present a **SHORT, plain-English PLAN**:
   - **(B) Asset + data port:** Game 2's real models/textures/sounds/maps converted into host formats, with mechanics rebuilt in the host's mod API using Game 2's **REAL** data values
   - **(C) Partial:** only some content can transfer; list exactly what
 - Your honest **RECOMMENDED** approach and why it is the best one (not just the closest to what the user asked for)
+- A **TAKE TABLE** (rule 12) for every requested piece of content: Content | Source file in Game 2 | AS-IS / CONVERT / RUN / REBUILD. Anything marked REBUILD must say why it can't be taken, in plain words.
 - The **FIRST WORKING SLICE** (rule 11): exactly which few pieces of content go in first, and why
 - The **BATCH ORDER** for the rest of the content, most important first
 - How you will scale and convert assets (e.g. "Game 2 sprites are 32px tiles, the host uses 16px tiles, so..."), and any size or style mismatch the user should know about
@@ -478,6 +495,8 @@ Run this full checklist on the first working slice, and again after **EVERY** co
 
 ### Stability, Performance and Cleanup
 
+- [ ] Provenance check script passes: every asset and value traces to a real file in Game 2's install (rule 12)
+- [ ] Nothing was drawn, generated, downloaded or faked in place of Game 2 content, and nothing runs outside the host except the launcher
 - [ ] Content from earlier batches still works (nothing broke)
 - [ ] Saving and loading keeps mashup content intact
 - [ ] Performance: no major frame-rate drop vs the unmodded host game; compress textures sensibly, trim unused assets, avoid heavy per-frame code, cache lookups
@@ -534,6 +553,7 @@ Deliver all of the following:
 8. A list of every file created or changed, and every tool installed
 9. An honest list of what content was finished, what wasn't, any limitations, and why
 10. Proof it works: test results, clean log excerpts, side-by-side screenshots and short clips if your tools can make them
+11. The provenance manifest and check script, plus a plain-English list of what was taken as-is, converted, run from real scripts, or rebuilt (and why)
 
 ---
 
@@ -551,6 +571,7 @@ Re-read the **NON-NEGOTIABLE RULES**. Confirm that you:
 - [ ] Checked **EVERY** asset for correct size and rendering
 - [ ] Checked **EVERY** mechanic, movement and action against the original with real measurements
 - [ ] Confirmed the LAUNCH/QUIT button works in every state
+- [ ] Took content from Game 2's real files first, rebuilt only compiled logic, and the provenance check passes (rule 12)
 - [ ] Passed every test in Phase 8
 
 If anything fails this check, go back and fix it first.
